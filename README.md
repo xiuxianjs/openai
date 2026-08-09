@@ -1,14 +1,10 @@
 # openai
 
-必要环境 `nodejs` 、`redis` 、`chrome`
-
-该扩展推荐使用 [`alemongo`🔗](https://github.com/lemonade-lab/alemongo/releases) 作为生产环境。
-
-如果你是一名非技术人员，可使用 [`alemondesk`🔗](https://github.com/lemonade-lab/alemondesk/releases) 桌面版。
+该扩展推荐使用 [`alemonx`🔗](https://github.com/lemonade-lab/alemonx/releases) 
 
 ### 安装
 
-- 方式1: 拉取release分支
+- 拉取release分支
 
 地址
 
@@ -20,12 +16,6 @@ https://github.com/xiuxianjs/xiuxian-plugin.git
 
 ```sh
 release
-```
-
-- 方式2: 从npm中安装
-
-```sh
-yarn add alemonjs-open -W
 ```
 
 ## 使用
