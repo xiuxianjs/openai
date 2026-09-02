@@ -1,6 +1,6 @@
 {
   "name": "alemonjs-openai",
-  "version": "0.0.9",
+  "version": "0.0.10",
   "description": "OpenAI协议连接",
   "author": {
     "name": "ningmengchongshui",
@@ -19,9 +19,8 @@
   "scripts": {
     "dev": "npx lvy dev",
     "view": "npx lvy dev --jsxp",
-    "build": "yarn install && npx lvy build && yarn --cwd frontend-desktop install && yarn bundle-desktop",
-    "bundle": "yarn install && npx lvy build && yarn --cwd frontend-desktop install && yarn bundle-desktop",
-    "bundle-desktop": "yarn --cwd frontend-desktop build",
+    "build": "yarn install && npx lvy build && yarn --cwd frontend install && yarn --cwd frontend build",
+    "bundle": "yarn install && npx lvy build && yarn --cwd frontend install && yarn --cwd frontend build",
     "eslint": "eslint src --fix",
     "format": "prettier --write .",
     "check-format": "git diff --exit-code",
