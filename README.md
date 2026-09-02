@@ -1,6 +1,6 @@
 # openai
 
-该扩展推荐使用 [`alemonx`🔗](https://github.com/lemonade-lab/alemonx/releases) 
+该扩展推荐使用 [`alemonx`🔗](https://github.com/lemonade-lab/alemonx/releases)
 
 ### 安装
 
