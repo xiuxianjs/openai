@@ -22,3 +22,9 @@ mysql-connector-j-9.1.0
 .eslintcache
 /redis-data
 /dist-desktop
+
+# Local development
+.DS_Store
+.env
+.cache/
+coverage/

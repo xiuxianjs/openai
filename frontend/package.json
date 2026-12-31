@@ -1,9 +1,7 @@
 {
-  "name": "@alemonjs/process-frontend",
-  "displayName": "ALemonJS web",
-  "publisher": "lemonade-x",
-  "description": "阿柠檬机器人可视化管理界面",
+  "name": "alemonjs-openai-frontend",
   "version": "0.0.15",
+  "description": "阿柠檬机器人可视化管理界面",
   "scripts": {
     "dev": "vite",
     "build": "tsc && vite build"
@@ -49,5 +47,9 @@
     "typescript-eslint": "^8.14.0",
     "use-immer": "^0.9.0",
     "vite": "^5.2.0"
-  }
+  },
+  "packageManager": "yarn@1.22.22",
+  "private": true,
+  "displayName": "ALemonJS web",
+  "publisher": "lemonade-x"
 }
