@@ -1,6 +1,6 @@
 {
   "name": "alemonjs-openai",
-  "version": "0.0.10",
+  "version": "0.0.11",
   "description": "OpenAI协议连接",
   "author": {
     "name": "ningmengchongshui",
@@ -9,97 +9,47 @@
   },
   "type": "module",
   "main": "lib/index.js",
+  "files": [
+    "lib",
+    "dist",
+    "README.md",
+    "LICENSE",
+    "!lib/desktop.*"
+  ],
   "exports": {
     ".": {
       "import": "./lib/index.js"
     },
-    "./package": "./package.json",
-    "./desktop": "./lib/desktop.js"
+    "./package": "./package.json"
   },
   "scripts": {
-    "dev": "npx lvy dev",
-    "view": "npx lvy dev --jsxp",
-    "build": "yarn install && npx lvy build && yarn --cwd frontend install && yarn --cwd frontend build",
-    "bundle": "yarn install && npx lvy build && yarn --cwd frontend install && yarn --cwd frontend build",
+    "dev": "lvy app.ts",
+    "view": "lvy app.ts --jsxp",
+    "test": "lvy build && node --check lib/index.js && yarn --cwd frontend build && node --test test/web.test.mjs",
     "eslint": "eslint src --fix",
+    "lint": "eslint src",
     "format": "prettier --write .",
-    "check-format": "git diff --exit-code",
-    "prepare": "husky"
-  },
-  "devDependencies": {
-    "@alemonjs/db": "^0.0.20",
-    "@alemonjs/discord": "^2.1.25",
-    "@alemonjs/process": "^0.0.8",
-    "@alemonjs/qq-bot": "^2.1.35",
-    "@eslint/js": "^9.14.0",
-    "@types/node": "22",
-    "@types/uuid": "^10.0.0",
-    "@types/ws": "8.18.1",
-    "alemonjs": "^2.1.103",
-    "cssnano": "^7.0.6",
-    "eslint": "^9.14.0",
-    "eslint-config-prettier": "^9.1.0",
-    "eslint-plugin-prettier": "^5.2.1",
-    "eslint-plugin-react": "^7.37.2",
-    "eslint-plugin-unused-imports": "^4.1.4",
-    "globals": "^16.2.0",
-    "husky": "^9.1.7",
-    "jsxp": "^1.4.0",
-    "lvyjs": "^0.3.0-alpha.5",
-    "prettier": "^3.5.3",
-    "sass": "^1.83.0",
-    "tailwindcss": "^3",
-    "typescript": "npm:@typescript/typescript6@^6.0.2",
-    "typescript-eslint": "^8.19.1",
-    "ws": "8.18.1"
+    "check-format": "prettier --check .",
+    "precommit": "lint-staged"
   },
   "keywords": [
     "alemonjs"
   ],
-  "alemonjs": {
-    "config": [
-      {
-        "description": "接口地址,如https://api.deepseek.com",
-        "name": "baseURL",
-        "required": true,
-        "type": "string"
-      },
-      {
-        "description": "接口密钥",
-        "name": "apiKey",
-        "required": false,
-        "type": "string"
-      },
-      {
-        "description": "模型",
-        "name": "model",
-        "required": true,
-        "type": "string"
-      }
+  "lint-staged": {
+    "*.{js,ts,tsx}": [
+      "prettier --write",
+      "eslint --fix --max-warnings=0 --no-warn-ignored"
     ],
+    "*.{json,md,yml,yaml,css,scss,html}": [
+      "prettier --write"
+    ]
+  },
+  "alemonjs": {
     "web": {
       "config": {
         "serverPort": true
       },
       "root": "dist"
-    },
-    "desktop": {
-      "logo": "antd.OpenAIOutlined",
-      "platform": [],
-      "command": [
-        {
-          "name": "openai",
-          "icon": "antd.OpenAIOutlined",
-          "command": "open.openai"
-        }
-      ],
-      "sidebars": [
-        {
-          "name": "openai",
-          "icon": "antd.OpenAIOutlined",
-          "command": "open.openai"
-        }
-      ]
     }
   },
   "publishConfig": {
@@ -111,8 +61,9 @@
     "type": "git",
     "url": "https://github.com/xiuxianjs/openai.git"
   },
-  "packageManager": "yarn@1.22.22",
   "dependencies": {
+    "@alemonjs/db": "^0.0.28",
     "openai": "^6.7.0"
-  }
+  },
+  "gitHead": "6622bae397b5b07664081439f1d96b7ebfa1b066"
 }
