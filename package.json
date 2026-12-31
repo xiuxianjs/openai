@@ -23,6 +23,7 @@
     "./package": "./package.json"
   },
   "scripts": {
+    "release": "npx --yes --package=alemonjs@2.1.154 alemonc publish --no-tag",
     "dev": "lvy app.ts",
     "view": "lvy app.ts --jsxp",
     "build": "yarn install && npx lvy build && yarn --cwd frontend install && yarn --cwd frontend build",
