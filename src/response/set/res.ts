@@ -11,7 +11,7 @@ const res = onResponse(selects, event => {
     return;
   }
   // /ai set key value
-  const msg = event.MessageText.replace(/^(#|\/)ai-set/, '').split(' ');
+  const msg = event.MessageText.replace(/^(\/)ai-set/, '').split(' ');
 
   if (msg.length > 3) {
     void message.send(format(Text('参数错误')));

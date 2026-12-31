@@ -2,7 +2,7 @@ import { Text, useMessage } from 'alemonjs';
 import { chat } from '@src/response/server';
 import { selects } from '@src/response/index';
 export default onResponse(selects, async event => {
-  const msg = event.MessageText.replace(/^(#|\/)ai/, '').trim();
+  const msg = event.MessageText.replace(/^(\/)ai/, '').trim();
 
   if (msg) {
     let key = event.UserKey;
