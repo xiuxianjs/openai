@@ -4,6 +4,7 @@ import react from '@vitejs/plugin-react';
 import theme from '@alemonjs/react-ui/theme.json';
 const NODE_ENV = process.env.NODE_ENV === 'development';
 export default defineConfig({
+  base: './',
   define: {
     'process.env.ALEMONJS_CSS_VARIABLES': NODE_ENV ? JSON.stringify(theme) : '{}'
   },

@@ -8,16 +8,16 @@ export default function Form() {
     model: ''
   })
 
+  const hasBridge = typeof window.createDesktopAPI === 'function'
+  const [ready, setReady] = useState(false)
+
   useEffect(() => {
-    if (!window.createDesktopAPI) return
+    if (!hasBridge) return
     const API = window.createDesktopAPI()
-    // 获取消息
-    API.postMessage({
-      type: 'get.config'
-    })
     // 监听消息
     API.onMessage(e => {
       if (e.type === 'post.config') {
+        setReady(true)
         const db = e.data
         setFormData({
           baseURL: db?.baseURL ?? '',
@@ -26,7 +26,8 @@ export default function Form() {
         })
       }
     })
-  }, [])
+    API.postMessage({ type: 'get.config' })
+  }, [hasBridge])
 
   const handleChange = (
     e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>
@@ -40,6 +41,7 @@ export default function Form() {
 
   const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault()
+    if (!ready || !window.createDesktopAPI) return
     const API = window.createDesktopAPI()
     API.postMessage({
       type: 'save.config',
@@ -49,6 +51,13 @@ export default function Form() {
 
   return (
     <form onSubmit={handleSubmit} className="py-4 space-y-4">
+      {!ready && (
+        <p role="status">
+          {hasBridge
+            ? '正在读取连接配置…'
+            : '当前环境未提供配置接口，请在支持此插件的桌面工作台中打开。'}
+        </p>
+      )}
       <div>
         <label
           htmlFor="baseURL"
@@ -57,6 +66,7 @@ export default function Form() {
           baseURL
         </label>
         <Input
+          disabled={!ready}
           type="text"
           id="baseURL"
           name="baseURL"
@@ -74,6 +84,7 @@ export default function Form() {
           apiKey
         </label>
         <Input
+          disabled={!ready}
           type="text"
           id="apiKey"
           name="apiKey"
@@ -90,6 +101,7 @@ export default function Form() {
           model
         </label>
         <Input
+          disabled={!ready}
           type="text"
           id="model"
           name="model"
@@ -100,6 +112,7 @@ export default function Form() {
         />
       </div>
       <Button
+        disabled={!ready}
         type="submit"
         className="w-full  p-2 rounded-md  transition duration-200"
       >
