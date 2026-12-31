@@ -1,6 +1,6 @@
 {
   "name": "alemonjs-openai",
-  "version": "0.0.12",
+  "version": "0.0.13",
   "description": "OpenAI协议连接",
   "author": {
     "name": "ningmengchongshui",
@@ -23,6 +23,7 @@
     "./package": "./package.json"
   },
   "scripts": {
+    "release": "npx --yes --package=alemonjs@2.1.154 alemonc publish --no-tag",
     "dev": "lvy app.ts",
     "view": "lvy app.ts --jsxp",
     "test": "lvy build && node --check lib/index.js && yarn --cwd frontend build && node --test test/web.test.mjs",
@@ -65,5 +66,5 @@
     "@alemonjs/db": "^0.0.28",
     "openai": "^6.7.0"
   },
-  "gitHead": "202adbb56d015ed5a3dc5ce3f36959039afab28c"
+  "gitHead": "38435493126e1de7193185ba15c98c81bdf06cd1"
 }
