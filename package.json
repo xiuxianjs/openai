@@ -53,7 +53,7 @@
     "eslint-plugin-unused-imports": "^4.1.4",
     "globals": "^16.2.0",
     "husky": "^9.1.7",
-    "jsxp": "^1.5.1",
+    "jsxp": "^1.6.0",
     "lint-staged": "^16.1.5",
     "lvyjs": "^0.4.0",
     "prettier": "^3.5.3",
