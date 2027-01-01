@@ -1,6 +1,6 @@
 {
   "name": "alemonjs-openai",
-  "version": "0.0.13",
+  "version": "0.0.14",
   "description": "OpenAI协议连接",
   "author": {
     "name": "ningmengchongshui",
@@ -66,5 +66,5 @@
     "@alemonjs/db": "^0.0.28",
     "openai": "^6.7.0"
   },
-  "gitHead": "38435493126e1de7193185ba15c98c81bdf06cd1"
+  "gitHead": "3b96f8e2ed976ada23ee734e73146f03fedeae84"
 }
