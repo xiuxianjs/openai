@@ -1,15 +1,15 @@
 /* Console workbench palette */
 :root {
   color-scheme: light;
-  --wc-page: #f8f8f6;
+  --wc-page: #f6f8fb;
   --wc-card: #ffffff;
-  --wc-rail: #e9e7e2;
-  --wc-field: #f6f5f2;
-  --wc-hover: #d8d5ce;
-  --wc-ink: #27231e;
-  --wc-dim: #665e51;
-  --wc-accent: #8e4b13;
-  --wc-active: #f8ecde;
+  --wc-rail: #e5e9ef;
+  --wc-field: #f5f7fa;
+  --wc-hover: #e7edf5;
+  --wc-ink: #202a39;
+  --wc-dim: #5d697b;
+  --wc-accent: #127e67;
+  --wc-active: color-mix(in srgb, #127e67 11%, white);
   --wc-on: #fff;
   --wc-good: #2c7a4b;
   --wc-ok: #edf7f0;
@@ -20,16 +20,16 @@
 :root.dark,
 :root[data-theme='dark'] {
   color-scheme: dark;
-  --wc-page: #191917;
-  --wc-card: #232321;
-  --wc-rail: #363632;
-  --wc-field: #373128;
-  --wc-hover: #4a4033;
-  --wc-ink: #f3ede1;
-  --wc-dim: #b4a795;
-  --wc-accent: #edb77e;
-  --wc-active: #463325;
-  --wc-on: #2d2015;
+  --wc-page: #131923;
+  --wc-card: #1c2531;
+  --wc-rail: #374455;
+  --wc-field: #273343;
+  --wc-hover: #334760;
+  --wc-ink: #e8eff7;
+  --wc-dim: #afbdce;
+  --wc-accent: #78dcbe;
+  --wc-active: #174438;
+  --wc-on: #112030;
   --wc-good: #7cc99b;
   --wc-ok: #16271c;
   --wc-bad: #e89487;
@@ -39,16 +39,16 @@
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme]):not(.light) {
     color-scheme: dark;
-    --wc-page: #191917;
-    --wc-card: #232321;
-    --wc-rail: #363632;
-    --wc-field: #373128;
-    --wc-hover: #4a4033;
-    --wc-ink: #f3ede1;
-    --wc-dim: #b4a795;
-    --wc-accent: #edb77e;
-    --wc-active: #463325;
-    --wc-on: #2d2015;
+    --wc-page: #131923;
+    --wc-card: #1c2531;
+    --wc-rail: #374455;
+    --wc-field: #273343;
+    --wc-hover: #334760;
+    --wc-ink: #e8eff7;
+    --wc-dim: #afbdce;
+    --wc-accent: #78dcbe;
+    --wc-active: #174438;
+    --wc-on: #112030;
     --wc-good: #7cc99b;
     --wc-ok: #16271c;
     --wc-bad: #e89487;
@@ -134,4 +134,39 @@ input {
 .connection-card :disabled {
   cursor: not-allowed;
   opacity: 0.65;
+}
+
+#root .connection-page {
+  padding: 0 0 32px;
+}
+.connection-page header {
+  background: linear-gradient(115deg, #107760, #43a68d);
+  color: white;
+  padding: 14px 24px;
+  font-weight: 600;
+}
+#root .connection-card {
+  width: min(570px, 94%);
+  margin: clamp(20px, 8vh, 90px) auto;
+  border-radius: 16px;
+  box-shadow: 0 9px 40px #175b4510;
+}
+.connection-card h1 {
+  font-size: 21px;
+  font-weight: 600;
+}
+.connection-card [role='status'] {
+  background: var(--wc-active);
+  padding: 16px;
+  border-radius: 10px;
+  color: var(--wc-ink);
+}
+.connection-card .reveal {
+  float: right;
+  color: var(--wc-accent);
+  font-size: 13px;
+}
+.connection-card form input {
+  min-height: 44px;
+  font-family: monospace;
 }
